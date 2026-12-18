@@ -1,0 +1,42 @@
+Name: Unzip File
+
+on: workflow_dispatch
+
+
+
+permissions:
+
+contents: write
+
+
+
+jobs:
+
+unzip:
+
+runs-on: ubuntu-latest
+
+steps:
+
+uses: actions/checkout@v4
+name: Extract and clean up
+run: |
+
+unzip -o digital-footprinter-finder.zip
+
+rm digital-footprinter-finder.zip
+
+rm -rf .github
+
+name: Commit changes
+run: |
+
+git config user.name "github-actions[bot]"
+
+git config user.email "github-actions[bot]@https://github.com"
+
+git add .
+
+git commit -m "Extract zip file"
+
+git push
